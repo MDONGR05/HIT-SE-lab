@@ -1,0 +1,76 @@
+以下是基于实验手册提取的详细验收清单，分为代码功能、Git实战、测试标准和提交材料四个主要部分。
+
+### 一、 核心编程功能检查清单 (基于大模型的编程)
+
+[cite_start]此部分需通过面向对象编程语言（推荐Java或C++）实现，并禁止使用第三方Java外部算法库 [cite: 27, 256]。
+
+* **输入与图构建 (基础要求)**
+    * [cite_start]能够接收英文文本文件输入（通过用户选择或启动参数） [cite: 30, 41]。
+    * [cite_start]文本解析正确：换行/回车符与标点符号均处理为空格，忽略非字母字符 [cite: 31-33]。
+    * [cite_start]图结构生成正确：节点为不区分大小写的单词，相邻单词间存在有向边，权重 $w$ 为相邻出现的次数且 $w \ge 1$ [cite: 44-46]。
+* **功能需求1：展示有向图**
+    * [cite_start]在命令行界面 (CLI) 以清晰易懂的格式展示生成的有向图 [cite: 79]。
+    * [cite_start]*（可选附加分）* 调用外部绘图库或API自动生成并保存图结构的图形文件 [cite: 80]。
+* **功能需求2：查询桥接词 (Bridge Words)**
+    * [cite_start]接收输入 `word1` 和 `word2`，正确查询是否存在 `word3` 使得边 `word1->word3` 且 `word3->word2` [cite: 82-83]。
+    * [cite_start]正确处理并输出三种特殊情况的提示信息：单词不在图中、不存在桥接词、存在一个或多个桥接词 [cite: 84-86]。
+* **功能需求3：根据桥接词生成新文本**
+    * [cite_start]接收一行新文本，计算两两相邻单词的桥接词并插入它们之间 [cite: 114-115]。
+    * [cite_start]若无桥接词则不插入；若有多个桥接词则**随机**选择一个插入 [cite: 116-117]。
+* **功能需求4：计算最短路径**
+    * [cite_start]计算两词间边权值之和最小的最短路径，展示路径及其长度 [cite: 144-145]。
+    * [cite_start]输入单词不可达时进行提示 [cite: 152]。
+    * [cite_start]*（可选附加分）* 多条最短路径时展示所有路径 [cite: 149]。
+    * [cite_start]*（可选附加分）* 输入单词时，计算并展示该词到图中其他任一节点的最短路径 [cite: 153]。
+* **功能需求5：计算 PageRank**
+    * [cite_start]使用给定的公式进行计算：$PR(u)=\frac{1-d}{N}+d\sum_{v\in B_{u}}\frac{PR(v)}{L(v)}$ [cite: 181]。
+    * [cite_start]出度为0的节点的PR值需均分给其他节点 [cite: 185]。
+    * [cite_start]为便于批改，阻尼因子 d 需统一设定为 0.85 [cite: 246]。
+    * [cite_start]*（可选附加分）* 改进初始 PR 值分配（如采用 TF-IDF） [cite: 187]。
+* **功能需求6：随机游走**
+    * [cite_start]从随机节点开始沿出边遍历，记录节点和边 [cite: 210]。
+    * [cite_start]触发停止条件：出现第一条重复边、当前节点无出边，或用户主动中断 [cite: 210]。
+    * [cite_start]将遍历结果输出至屏幕，并写入磁盘文件 [cite: 211]。
+* **代码结构合规性**
+    * [cite_start]提交的 `.java` 文件包含主入口 `main(...)` 且所有输入输出操作在此完成（或在 GUI 框架中完成） [cite: 241, 251]。
+    * 包含以下严格命名且未改变返回值与参数列表的函数定义（允许对 `showDirectedGraph` 的 `G` 类型进行自定义定义，及扩展 `main` 的参数）：
+        * [cite_start]`void showDirectedGraph (type G, ...)` [cite: 242, 253]
+        * [cite_start]`String queryBridgeWords (String word1, String word2)` [cite: 243]
+        * [cite_start]`String generateNewText(String inputText)` [cite: 244]
+        * [cite_start]`String calcShortestPath (String word1, String word2)` [cite: 245]
+        * [cite_start]`Double calPageRank (String word)` [cite: 246]
+        * [cite_start]`String randomWalk()` [cite: 247]
+
+### 二、 Git 实战记录检查清单
+
+[cite_start]验收过程需验证是否通过命令行完成（避免图形界面操作），并考察提交记录及仓库状态 [cite: 287]。
+
+* **场景1：仓库基础操作与远程推送**
+    * [cite_start]本地初始化仓库并纳入项目源码 [cite: 291]。
+    * [cite_start]展示多次提交、文件修改、差异查看、撤销最后一次提交以及历史记录查询的能力 [cite: 292-300]。
+    * [cite_start]在 GitHub 创建名为 `Lab1-学号` 的仓库并成功推送本地内容 [cite: 304-305]。
+* **场景2：分支管理核心操作**
+    * [cite_start]基于 `master` 建立 `B1`、`B2` 分支，再基于 `B2` 建立 `C4` 分支 [cite: 308-310]。
+    * [cite_start]展示跨分支的文件修改与提交（`C4` 与 `B1` 分别修改相同文件） [cite: 311-312]。
+    * [cite_start]执行合并操作（`C4` 合并至 `B1`）并成功手工消解代码冲突 [cite: 313]。
+    * [cite_start]清理已合并的分支，并将未合并分支汇总至名为“本人学号”的新分支，随后推送到 GitHub [cite: 316-318]。
+    * [cite_start]能够查看完整的版本变迁树并在 Web 端查看仓库状态 [cite: 319-320]。
+* **场景3：IDE 集成**
+    * [cite_start]展示在 IDE 中将项目纳入 Git 管理、进行修改提交并推送至 GitHub 的操作 [cite: 322-324]。
+
+### 三、 现场测试用例与评价标准
+
+[cite_start]教师现场检查时，将使用特定的测试环境进行验证 [cite: 332]。
+
+* [cite_start]**测试数据**：必须确保程序能够正确处理 `Easy Test.txt`（小规模）和 `Cursed Be The Treasure.txt`（大规模）两个语料文件 [cite: 260-262]。
+* **分项测试点**：
+    * [cite_start]`Easy Test.txt` 专用于验证“功能需求1：展示有向图”的正确性 [cite: 264]。
+    * [cite_start]两个文件均用于验证桥接词、生成新文本、最短路径、PR计算以及随机游走等功能的执行逻辑 [cite: 265]。
+* [cite_start]**综合评价指标**：除了结果正确性，考察维度还包括程序的健壮性、算法执行时间、代码整体质量、报告规范度，以及对可选需求的实现程度 [cite: 267-272]。
+
+### 四、 最终提交材料清单
+
+* [cite_start]**实验报告**：Word文档，命名规则为 `学号-Lab1-report.doc` [cite: 329]。
+* [cite_start]**项目源代码**：包含主程序及附属定义文件（如图定义），压缩提交，命名规则为 `学号-Lab1-code.zip` [cite: 248, 330]。
+* [cite_start]**截止时间**：第4周周日晚（4月5日 23:55）通过学习通平台提交 [cite: 327-328]。
+* [cite_start]**验收机制**：须在第2、3、4周的实验课上向教师展示程序和代码并现场打分；若未现场检查，将纯粹依赖实验报告的批改打分 [cite: 332-334]。
