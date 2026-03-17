@@ -1,0 +1,14 @@
+# Java class files
+**/bin/
+*.class
+
+# Temporary files
+Lab1/random_walk.txt
+Lab1/data/*.txt
+!Lab1/data/Easy Test.txt
+!Lab1/data/Cursed Be The Treasure.txt
+
+# IDE files
+.vscode/
+.idea/
+*.iml
