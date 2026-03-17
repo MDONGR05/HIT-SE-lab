@@ -183,13 +183,30 @@ public class Lab1 {
 
     public static String calcShortestPath(String word1, String word2) {
         word1 = word1.toLowerCase();
-        word2 = word2.toLowerCase();
-        
-        if (!graph.containsNode(word1) || !graph.containsNode(word2)) {
-            return "单词不在图中！";
+        if (!graph.containsNode(word1)) {
+            return "单词 \"" + word1 + "\" 不在图中！";
         }
-        
-        // Dijkstra
+
+        if (word2 == null || word2.trim().isEmpty()) {
+            StringBuilder allPaths = new StringBuilder("从 \"" + word1 + "\" 到其他结点的最短路径:\n");
+            for (String node : graph.getNodes()) {
+                if (node.equals(word1)) continue;
+                String result = calcSingleShortestPath(word1, node);
+                allPaths.append(node).append(": ").append(result).append("\n");
+            }
+            return allPaths.toString();
+        }
+
+        word2 = word2.toLowerCase();
+        if (!graph.containsNode(word2)) {
+            return "单词 \"" + word2 + "\" 不在图中！";
+        }
+
+        return calcSingleShortestPath(word1, word2);
+    }
+
+    private static String calcSingleShortestPath(String word1, String word2) {
+        // Dijkstra logic
         Map<String, Integer> distances = new HashMap<>();
         Map<String, String> previous = new HashMap<>();
         PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(n -> n.distance));
