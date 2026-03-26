@@ -1,25 +1,19 @@
-# 软件工程实验 (Software Engineering Labs)
+echo "# 软件工程实验项目 (Software Engineering Labs)
 
 本项目包含软件工程课程的所有实验任务。
 
-## 目录结构
+### 📂 目录结构
+* **Lab1/**: 基于大模型的编程与 Git 实战
+    * \`src/\`: 存放 Graph.java 和 Lab1.java 源代码
+    * \`data/\`: 存放实验语料
+* **README.md**: 项目说明文档
 
-- [Lab1/](./Lab1/): 基于大模型的编程与 Git 实战
-    - `src/`: 源代码
-    - `data/`: 实验语料
-    - `docs/`: 实验手册与报告模板
-- [Lab2/](./Lab2/): (待添加)
-- [Lab3/](./Lab3/): (待添加)
-- [Lab4/](./Lab4/): (待添加)
+### 🚀 核心功能
+1. **展示有向图**: 生成 .dot 文件并渲染为图片。
+2. **查询桥接词**: 根据图结构寻找两个单词间的中间词。
+3. **计算最短路径**: 使用 Dijkstra 算法。
+4. **PageRank 计算**: 评估节点重要性，支持自定义阻尼因子 d。
 
-## 如何运行 (Lab 1)
-
-1. 进入 `Lab1` 目录。
-2. 编译源代码：
-   ```bash
-   javac -encoding UTF-8 -d bin src/*.java
-   ```
-3. 运行程序：
-   ```bash
-   java -Dfile.encoding=UTF-8 -cp bin Lab1 data/Easy\ Test.txt
-   ```
+### 🛠️ 环境要求
+* **Java**: JDK 8+
+* **Graphviz**: 用于展示有向图（需安装并配置环境变量）。" > README.md
