@@ -17,4 +17,3 @@ echo "# 软件工程实验项目 (Software Engineering Labs)
 ### 🛠️ 环境要求
 * **Java**: JDK 8+
 * **Graphviz**: 用于展示有向图（需安装并配置环境变量）。" > README.md
-修改一下
